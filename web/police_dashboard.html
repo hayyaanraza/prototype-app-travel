@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Police Dashboard - Travel Safe</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #1976D2, #1565C0, #0D47A1);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .login-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .login-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            padding: 2rem;
+            width: 100%;
+            max-width: 400px;
+        }
+        .dashboard-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            margin: 2rem;
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #1976D2, #1565C0);
+            color: white;
+            padding: 2rem;
+        }
+        .stats-card {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 1rem;
+            border-left: 4px solid #1976D2;
+        }
+        .alert-card {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 10px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+        .alert-critical {
+            background: #f8d7da;
+            border-color: #f5c6cb;
+        }
+        .tourist-card {
+            background: white;
+            border-radius: 10px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            border-left: 4px solid #28a745;
+        }
+        .status-online {
+            color: #28a745;
+        }
+        .status-offline {
+            color: #dc3545;
+        }
+        .btn-primary {
+            background: #1976D2;
+            border: none;
+            border-radius: 10px;
+            padding: 0.75rem 1.5rem;
+        }
+        .btn-danger {
+            background: #dc3545;
+            border: none;
+            border-radius: 10px;
+            padding: 0.5rem 1rem;
+        }
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="loginScreen" class="login-container">
+        <div class="login-card">
+            <div class="text-center mb-4">
+                <i class="fas fa-shield-alt fa-3x text-primary mb-3"></i>
+                <h2 class="fw-bold text-primary">Police Dashboard</h2>
+                <p class="text-muted">Authorized Personnel Only</p>
+            </div>
+            <form id="loginForm">
+                <div class="mb-3">
+                    <label for="policeId" class="form-label">Police ID</label>
+                    <input type="text" class="form-control" id="policeId" required>
+                </div>
+                <div class="mb-3">
+                    <label for="password" class="form-label">Password</label>
+                    <input type="password" class="form-control" id="password" required>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Dashboard Screen -->
+    <div id="dashboardScreen" class="hidden">
+        <div class="dashboard-container">
+            <!-- Header -->
+            <div class="header">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h1 class="h3 mb-0"><i class="fas fa-shield-alt me-2"></i>Police Dashboard</h1>
+                        <p class="mb-0">Real-time Tourist Safety Monitoring</p>
+                    </div>
+                    <div>
+                        <span id="currentTime" class="me-3"></span>
+                        <button class="btn btn-outline-light" onclick="logout()">
+                            <i class="fas fa-sign-out-alt me-1"></i>Logout
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="p-4">
+                <!-- Statistics Row -->
+                <div class="row mb-4">
+                    <div class="col-md-3">
+                        <div class="stats-card">
+                            <div class="d-flex align-items-center">
+                                <div class="me-3">
+                                    <i class="fas fa-users fa-2x text-primary"></i>
+                                </div>
+                                <div>
+                                    <h4 class="mb-0" id="totalTourists">0</h4>
+                                    <small class="text-muted">Active Tourists</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stats-card">
+                            <div class="d-flex align-items-center">
+                                <div class="me-3">
+                                    <i class="fas fa-exclamation-triangle fa-2x text-warning"></i>
+                                </div>
+                                <div>
+                                    <h4 class="mb-0" id="activeAlerts">0</h4>
+                                    <small class="text-muted">Active Alerts</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stats-card">
+                            <div class="d-flex align-items-center">
+                                <div class="me-3">
+                                    <i class="fas fa-check-circle fa-2x text-success"></i>
+                                </div>
+                                <div>
+                                    <h4 class="mb-0" id="resolvedAlerts">0</h4>
+                                    <small class="text-muted">Resolved Today</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stats-card">
+                            <div class="d-flex align-items-center">
+                                <div class="me-3">
+                                    <i class="fas fa-map-marker-alt fa-2x text-info"></i>
+                                </div>
+                                <div>
+                                    <h4 class="mb-0" id="coverageArea">95%</h4>
+                                    <small class="text-muted">Coverage Area</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Alerts Section -->
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header bg-danger text-white">
+                                <h5 class="mb-0"><i class="fas fa-exclamation-triangle me-2"></i>Active Alerts</h5>
+                            </div>
+                            <div class="card-body" style="max-height: 400px; overflow-y: auto;">
+                                <div id="alertsList">
+                                    <!-- Alerts will be populated here -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tourists Section -->
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header bg-primary text-white">
+                                <h5 class="mb-0"><i class="fas fa-users me-2"></i>Active Tourists</h5>
+                            </div>
+                            <div class="card-body" style="max-height: 400px; overflow-y: auto;">
+                                <div id="touristsList">
+                                    <!-- Tourists will be populated here -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script type="module">
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
+        import { getAuth, signInWithEmailAndPassword, signOut } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js';
+        import { getFirestore, collection, query, onSnapshot, orderBy, where, limit, doc, updateDoc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
+
+        // Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyDONnqucqdTs_V-8y5bEE2Lj66PGNMvamI",
+            authDomain: "travel-safe-71dc4.firebaseapp.com",
+            projectId: "travel-safe-71dc4",
+            storageBucket: "travel-safe-71dc4.firebasestorage.app",
+            messagingSenderId: "1098680072139",
+            appId: "1:1098680072139:web:67392ec45e0fd6ce7e684e",
+            measurementId: "G-18L5BC7SDZ"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        // Real-time data
+        let touristsData = [];
+        let alertsData = [];
+
+        // Login functionality
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const policeId = document.getElementById('policeId').value;
+            const password = document.getElementById('password').value;
+
+            // Simple authentication (in production, use proper police authentication)
+            if (policeId === 'police001' && password === 'police123') {
+                showDashboard();
+                startRealTimeUpdates();
+            } else {
+                alert('Invalid credentials. Please try again.');
+            }
+        });
+
+        function showDashboard() {
+            document.getElementById('loginScreen').classList.add('hidden');
+            document.getElementById('dashboardScreen').classList.remove('hidden');
+            updateTime();
+            setInterval(updateTime, 1000);
+        }
+
+        function logout() {
+            document.getElementById('loginScreen').classList.remove('hidden');
+            document.getElementById('dashboardScreen').classList.add('hidden');
+        }
+
+        function updateTime() {
+            const now = new Date();
+            document.getElementById('currentTime').textContent = now.toLocaleString();
+        }
+
+        function startRealTimeUpdates() {
+            // Listen to tourists collection
+            const touristsQuery = query(collection(db, 'tourists'));
+            onSnapshot(touristsQuery, (snapshot) => {
+                touristsData = [];
+                snapshot.forEach((doc) => {
+                    const data = doc.data();
+                    touristsData.push({
+                        id: doc.id,
+                        ...data,
+                        lastSeen: data.lastUpdated?.toDate() || new Date()
+                    });
+                });
+                updateTouristsList();
+                updateStatistics();
+            });
+
+            // Listen to alerts collection
+            const alertsQuery = query(collection(db, 'alerts'), orderBy('timestamp', 'desc'));
+            onSnapshot(alertsQuery, (snapshot) => {
+                alertsData = [];
+                snapshot.forEach((doc) => {
+                    const data = doc.data();
+                    alertsData.push({
+                        id: doc.id,
+                        ...data,
+                        timestamp: data.timestamp?.toDate() || new Date()
+                    });
+                });
+                updateAlertsList();
+                updateStatistics();
+            });
+        }
+
+        function updateStatistics() {
+            document.getElementById('totalTourists').textContent = touristsData.length;
+            document.getElementById('activeAlerts').textContent = alertsData.filter(a => !a.isResolved).length;
+            document.getElementById('resolvedAlerts').textContent = alertsData.filter(a => a.isResolved).length;
+        }
+
+        function updateTouristsList() {
+            const touristsList = document.getElementById('touristsList');
+            touristsList.innerHTML = '';
+
+            touristsData.forEach(tourist => {
+                const touristCard = document.createElement('div');
+                touristCard.className = 'tourist-card';
+                touristCard.innerHTML = `
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <h6 class="mb-1">${tourist.fullName}</h6>
+                            <small class="text-muted">${tourist.email}</small>
+                            <br>
+                            <small class="text-muted">${tourist.phoneNumber}</small>
+                            <br>
+                            <small class="text-muted">
+                                <i class="fas fa-map-marker-alt me-1"></i>
+                                ${tourist.location?.latitude?.toFixed(4) || 'N/A'}, ${tourist.location?.longitude?.toFixed(4) || 'N/A'}
+                            </small>
+                        </div>
+                        <div class="text-end">
+                            <span class="badge ${tourist.status === 'online' ? 'bg-success' : 'bg-danger'}">
+                                <i class="fas fa-circle me-1"></i>${tourist.status}
+                            </span>
+                            <br>
+                            <small class="text-muted">Last seen: ${tourist.lastSeen.toLocaleTimeString()}</small>
+                        </div>
+                    </div>
+                `;
+                touristsList.appendChild(touristCard);
+            });
+        }
+
+        function updateAlertsList() {
+            const alertsList = document.getElementById('alertsList');
+            alertsList.innerHTML = '';
+
+            const activeAlerts = alertsData.filter(alert => !alert.isResolved);
+            
+            if (activeAlerts.length === 0) {
+                alertsList.innerHTML = '<div class="text-center text-muted">No active alerts</div>';
+                return;
+            }
+
+            activeAlerts.forEach(alert => {
+                const alertCard = document.createElement('div');
+                alertCard.className = `alert-card ${alert.alertType === 'panic' ? 'alert-critical' : ''}`;
+                alertCard.innerHTML = `
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <h6 class="mb-1">
+                                <i class="fas fa-exclamation-triangle me-1"></i>
+                                ${alert.alertType.toUpperCase()} ALERT
+                            </h6>
+                            <p class="mb-1">${alert.description}</p>
+                            <small class="text-muted">
+                                <i class="fas fa-map-marker-alt me-1"></i>
+                                ${alert.location?.latitude?.toFixed(4) || 'N/A'}, ${alert.location?.longitude?.toFixed(4) || 'N/A'}
+                            </small>
+                            <br>
+                            <small class="text-muted">${alert.timestamp.toLocaleString()}</small>
+                        </div>
+                        <div>
+                            <button class="btn btn-danger btn-sm" onclick="resolveAlert('${alert.id}')">
+                                <i class="fas fa-check me-1"></i>Resolve
+                            </button>
+                        </div>
+                    </div>
+                `;
+                alertsList.appendChild(alertCard);
+            });
+        }
+
+        function resolveAlert(alertId) {
+            // Update the alert in Firestore
+            const alertRef = doc(db, 'alerts', alertId);
+            updateDoc(alertRef, {
+                isResolved: true,
+                resolvedAt: serverTimestamp(),
+                resolvedBy: 'police_officer'
+            }).then(() => {
+                console.log('Alert resolved successfully');
+            }).catch((error) => {
+                console.error('Error resolving alert:', error);
+            });
+        }
+
+        // Make resolveAlert globally available
+        window.resolveAlert = resolveAlert;
+    </script>
+</body>
+</html>

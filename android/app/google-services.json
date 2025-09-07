@@ -1,0 +1,46 @@
+{
+  "project_info": {
+    "project_number": "1098680072139",
+    "project_id": "travel-safe-71dc4",
+    "storage_bucket": "travel-safe-71dc4.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1098680072139:android:af84db1181d177117e684e",
+        "android_client_info": {
+          "package_name": "com.example.travel_safe"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1098680072139-rnf902kj02h9plc4mc1p2uiepo96l32k.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAUdA66-llizgH-SC8846yYL7btDwr2aSw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1098680072139-rnf902kj02h9plc4mc1p2uiepo96l32k.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "1098680072139-m5jufs4n975ihkamrnke524oofun1bn5.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.travelSafe"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
